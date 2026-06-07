@@ -172,3 +172,15 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Node / Cloudflare Worker artifacts
+node_modules/
+npm-debug.log*
+
+# Local MITRE STIX snapshots and generated D1 seeds
+data/
+*.seed.sql
+
+# Wrangler local state
+.wrangler/
+worker/wrangler.toml

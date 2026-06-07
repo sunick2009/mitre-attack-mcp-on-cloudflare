@@ -25,6 +25,34 @@
 * Technique Overlap Analysis
   * Compare techniques used by different threat actors or malware families
 
+## Cloudflare Refactor
+
+This branch adds a Cloudflare-first Remote MCP implementation under
+`worker/`. The goal is to preserve the legacy Python stdio server as a baseline
+while moving deployable functionality to Cloudflare Workers, D1, and R2.
+
+Current Cloudflare scope:
+
+* Remote MCP endpoint at `POST /mcp`
+* D1 schema and STIX fixture importer
+* R2 STIX snapshot retrieval path
+* Bearer token authorization
+* 15 core MITRE ATT&CK tools with fixture-backed golden tests
+* Enterprise, mobile, and ICS import support, with enterprise intended as the
+  first production dataset
+* Wrangler dry-run bundle verification via `npm run build:worker`
+* Full enterprise local import smoke via `npm run smoke:full-enterprise`
+
+Run the Cloudflare refactor tests with:
+
+```bash
+npm test
+```
+
+See `worker/README.md` for architecture, cost assumptions, and rollout notes.
+See `docs/cloudflare-deployment.md` for the actual deployment runbook,
+troubleshooting notes, and remote e2e verification flow.
+
 ## Installation
 
 To clone and run this server, you'll need [Git](https://git-scm.com), [Python](https://www.python.org/), and [PipX](https://github.com/pypa/pipx) installed on your computer.

@@ -1,0 +1,89 @@
+{
+  "type": "bundle",
+  "id": "bundle--enterprise-fixture",
+  "objects": [
+    {
+      "type": "intrusion-set",
+      "id": "intrusion-set--alpha",
+      "name": "Alpha Group",
+      "description": "Alpha Group targets enterprise environments.",
+      "aliases": ["Alpha", "Example Alpha"],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "G0001"}],
+      "created": "2020-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--spearphishing",
+      "name": "Spearphishing Attachment",
+      "description": "Adversaries may send spearphishing emails with a malicious attachment.",
+      "x_mitre_platforms": ["Windows", "macOS"],
+      "kill_chain_phases": [{"kill_chain_name": "mitre-attack", "phase_name": "initial-access"}],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "T1566.001"}],
+      "created": "2020-01-02T00:00:00.000Z",
+      "modified": "2024-01-02T00:00:00.000Z"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--powershell",
+      "name": "PowerShell",
+      "description": "Adversaries may abuse PowerShell commands and scripts.",
+      "x_mitre_platforms": ["Windows"],
+      "kill_chain_phases": [{"kill_chain_name": "mitre-attack", "phase_name": "execution"}],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "T1059.001"}],
+      "created": "2020-01-03T00:00:00.000Z",
+      "modified": "2024-01-03T00:00:00.000Z"
+    },
+    {
+      "type": "malware",
+      "id": "malware--alpha-malware",
+      "name": "AlphaWare",
+      "description": "AlphaWare executes PowerShell.",
+      "aliases": ["AWare"],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "S0001"}],
+      "created": "2020-01-04T00:00:00.000Z",
+      "modified": "2024-01-04T00:00:00.000Z"
+    },
+    {
+      "type": "course-of-action",
+      "id": "course-of-action--training",
+      "name": "User Training",
+      "description": "Train users to identify suspicious messages.",
+      "external_references": [{"source_name": "mitre-attack", "external_id": "M1017"}],
+      "created": "2020-01-05T00:00:00.000Z",
+      "modified": "2024-01-05T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--group-uses-spearphishing",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--alpha",
+      "target_ref": "attack-pattern--spearphishing",
+      "description": "Alpha Group uses spearphishing attachments."
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--group-uses-malware",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--alpha",
+      "target_ref": "malware--alpha-malware",
+      "description": "Alpha Group uses AlphaWare."
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--malware-uses-powershell",
+      "relationship_type": "uses",
+      "source_ref": "malware--alpha-malware",
+      "target_ref": "attack-pattern--powershell",
+      "description": "AlphaWare uses PowerShell."
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--mitigation-mitigates-spearphishing",
+      "relationship_type": "mitigates",
+      "source_ref": "course-of-action--training",
+      "target_ref": "attack-pattern--spearphishing",
+      "description": "Training mitigates spearphishing."
+    }
+  ]
+}

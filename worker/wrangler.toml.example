@@ -1,0 +1,12 @@
+name = "mitre-attack-mcp"
+main = "src/index.js"
+compatibility_date = "2026-06-07"
+
+[[d1_databases]]
+binding = "ATTACK_DB"
+database_name = "mitre-attack-mcp"
+database_id = "replace-with-cloudflare-d1-database-id"
+
+[[r2_buckets]]
+binding = "STIX_SNAPSHOTS"
+bucket_name = "mitre-attack-stix-snapshots"

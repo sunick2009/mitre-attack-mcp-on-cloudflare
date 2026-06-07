@@ -1,0 +1,14 @@
+{
+  "type": "bundle",
+  "id": "bundle--ics-fixture",
+  "objects": [
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--ics-denial-control",
+      "name": "Denial of Control",
+      "description": "ICS adversaries may prevent operators from controlling processes.",
+      "x_mitre_platforms": ["None"],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "T0813"}]
+    }
+  ]
+}

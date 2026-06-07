@@ -1,0 +1,14 @@
+{
+  "type": "bundle",
+  "id": "bundle--mobile-fixture",
+  "objects": [
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--mobile-screen-capture",
+      "name": "Screen Capture",
+      "description": "Mobile adversaries may capture the device screen.",
+      "x_mitre_platforms": ["Android", "iOS"],
+      "external_references": [{"source_name": "mitre-attack", "external_id": "T1513"}]
+    }
+  ]
+}
